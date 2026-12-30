@@ -1,12 +1,12 @@
 <style>
   .search-btn{
-    background-color: #fe424d;
+    background-color: #183B35;
     color: #fff;
     border-radius:25px;
     padding: 0 1rem 0 1rem;
   }
   .search-btn:hover{
-    background-color: #fe424d;
+    background-color:#2F6B58;
     color: #fff;
   }
   .search-btn i{
@@ -18,12 +18,18 @@
     padding:0.5rem 3rem 0.5rem 3rem;
     font-size:1rem;
   }
+  .nav-link{
+    font-size:1.1rem;
+    font-weight:500e;
+  }
   </style>
 
 
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+   <a class="navbar-brand wanderlust-logo" href="/listings">
+  <span class="stylish-w">W</span><span class="wander">ander</span><span class="lust">Lust</span>
+  </a>
     <button
       class="navbar-toggler"
       type="button"
@@ -34,7 +40,7 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link" href="/listings">Explore</a>
+        <a class="nav-link" href="/listings">Discover</a>
       </div>
       <div class="navbar-nav ms-auto">
         <form class="d-flex" role="search">
@@ -44,7 +50,7 @@
       </div>
       
       <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new">Rent your home</a>
+        <a class="nav-link" href="/listings/host">Host Your Home</a>
         <%if(!currUser){%>
           <a class="nav-link" href="/signup"><b>Sign up</b></a>
           <a class="nav-link" href="/login"><b>Login</b></a>

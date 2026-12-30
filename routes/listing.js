@@ -11,6 +11,7 @@ const { storage } = require("../cloudConfig.js");
 const upload = multer({ storage });
 
 const listingController = require("../controllers/listing.js");
+
 //index route
 router.route("/").get(wrapAsync(listingController.index)).post(
   isLoggedIn,
@@ -20,7 +21,7 @@ router.route("/").get(wrapAsync(listingController.index)).post(
   wrapAsync(listingController.createListing),
 );
 //new route
-router.get("/new", isLoggedIn, listingController.renderNewForm);
+router.get("/host", isLoggedIn, listingController.renderHost);
 //show route
 router
   .route("/:id")

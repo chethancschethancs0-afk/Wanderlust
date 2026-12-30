@@ -24,9 +24,11 @@ const { listingSchema, reviewschema } = require("./schema.js");
 app.engine("ejs", ejsmate);
 app.use(express.static(path.join((__dirname, "public"))));
 const Reviews = require("./models/review.js");
+
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
+
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
@@ -94,6 +96,9 @@ app.use((req, res, next) => {
 //   let registerUser = await User.register(fakeUser, "helloworld");
 //   res.send(registerUser);
 // });
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
