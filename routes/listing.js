@@ -11,30 +11,8 @@ const { storage } = require("../cloudConfig.js");
 const upload = multer({ storage });
 
 const listingController = require("../controllers/listing.js");
-
-//index route
 router.route("/").get(wrapAsync(listingController.index));
 
-//new route
-
-//show route
-// router
-//   .route("/:id")
-//   .get(wrapAsync(listingController.showListing))
-//   .put(
-//     isLoggedIn,
-//     isOwner,
-//     upload.single("listing[image]"),
-//     validatelisting,
-//     wrapAsync(listingController.updateListing),
-//   )
-//   .delete(isLoggedIn, isOwner, wrapAsync(listingController.deleteListing));
-//Edit route
-router.get(
-  "/:id/edit",
-  isLoggedIn,
-  isOwner,
-  wrapAsync(listingController.editListing),
-);
+router.route("/:id").get(wrapAsync(listingController.showListing));
 
 module.exports = router;
