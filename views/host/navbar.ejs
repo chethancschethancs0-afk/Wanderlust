@@ -1,0 +1,32 @@
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+   <a class="navbar-brand wanderlust-logo" href="/listings">
+  <span class="stylish-w">W</span><span class="wander">ander</span><span class="lust">Lust</span>
+  </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Your Listings</a>
+      </div>
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Reservations</a>
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/host/new">Add new Listing</a>
+        <%if(currUser){%>
+          <a class="nav-link" href="/logout"><b>Logout</b>
+          </a>
+        <%}%>
+      </div>
+    </div>
+  </div>
+</nav>

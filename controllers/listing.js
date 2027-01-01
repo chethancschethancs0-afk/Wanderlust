@@ -25,7 +25,7 @@ module.exports.showListing = async (req, res) => {
 };
 
 module.exports.renderHost = (res, req) => {
-  req.render("host/index.js");
+  req.render("host/index.ejs");
 };
 
 module.exports.createListing = async (req, res) => {

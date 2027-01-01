@@ -27,6 +27,7 @@ const Reviews = require("./models/review.js");
 
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
+const hostRouter = require("./routes/host.js");
 const userRouter = require("./routes/user.js");
 
 const passport = require("passport");
@@ -102,6 +103,7 @@ app.get("/", (req, res) => {
 
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
+app.use("/host", hostRouter);
 app.use("/", userRouter);
 
 app.all("/{*splat}", (req, res, next) => {
