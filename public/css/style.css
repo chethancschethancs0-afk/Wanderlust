@@ -15,10 +15,6 @@ footer {
   height: 5rem;
   background-color: white;
 }
-.fa-compass {
-  color: #183b35;
-  font-size: 2rem;
-}
 
 .navlink {
   color: #222222 !important;
@@ -52,31 +48,59 @@ footer {
   align-items: space-evenly;
 }
 
-.listing-card {
-  border: none !important;
-  margin-bottom: 2rem;
-}
-.card-img-top {
-  border-radius: 1rem !important;
-  width: 100% !important;
-  object-fit: cover !important;
-}
-.card-body {
-  padding: 0 !important;
-}
-.card-text p {
-  font-weight: 400;
-}
-
 .listing-link {
+  display: block;
+  color: inherit;
   text-decoration: none;
 }
-.card-img-overlay {
-  opacity: 0;
+
+.listing-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #e9ecef;
 }
-.card-img-overlay:hover {
-  opacity: 0.2;
-  background-color: #2f6b58;
+
+.listing-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.listing-link:hover img,
+.listing-link:focus-visible img {
+  transform: scale(1.04);
+}
+
+.listing-link:focus-visible .listing-photo {
+  outline: 3px solid #222;
+  outline-offset: 3px;
+}
+
+.listing-title {
+  margin: 0.75rem 0 0.15rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listing-price {
+  margin: 0;
+}
+
+.tax-info {
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-photo img {
+    transition: none;
+  }
 }
 .add-btn {
   background-color: #183b35 !important;

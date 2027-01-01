@@ -13,27 +13,22 @@ const upload = multer({ storage });
 const listingController = require("../controllers/listing.js");
 
 //index route
-router.route("/").get(wrapAsync(listingController.index)).post(
-  isLoggedIn,
-  upload.single("listing[image]"),
-  validatelisting,
+router.route("/").get(wrapAsync(listingController.index));
 
-  wrapAsync(listingController.createListing),
-);
 //new route
-router.get("/host", isLoggedIn, listingController.renderHost);
+
 //show route
-router
-  .route("/:id")
-  .get(wrapAsync(listingController.showListing))
-  .put(
-    isLoggedIn,
-    isOwner,
-    upload.single("listing[image]"),
-    validatelisting,
-    wrapAsync(listingController.updateListing),
-  )
-  .delete(isLoggedIn, isOwner, wrapAsync(listingController.deleteListing));
+// router
+//   .route("/:id")
+//   .get(wrapAsync(listingController.showListing))
+//   .put(
+//     isLoggedIn,
+//     isOwner,
+//     upload.single("listing[image]"),
+//     validatelisting,
+//     wrapAsync(listingController.updateListing),
+//   )
+//   .delete(isLoggedIn, isOwner, wrapAsync(listingController.deleteListing));
 //Edit route
 router.get(
   "/:id/edit",

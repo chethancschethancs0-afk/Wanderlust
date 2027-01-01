@@ -4,7 +4,8 @@ const mapToken = process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
 module.exports.renderHost = async (req, res) => {
-  res.render("host/index.ejs");
+  const allListings = await Listing.find({ owner: req.user._id });
+  res.render("host/index.ejs", { allListings });
 };
 module.exports.renderNewForm = async (req, res) => {
   res.render("host/new.ejs");
@@ -26,5 +27,46 @@ module.exports.createListing = async (req, res) => {
   let saved = await newListing.save();
   console.log(saved);
   req.flash("success", "New Listing Created!");
+  res.redirect("/host");
+};
+module.exports.showlisting = async (req, res) => {
+  let { id } = req.params;
+  const listing = await Listing.findById(id).populate("owner");
+  if (!listing) {
+    req.flash("error", "Listing you requested for does not exist!");
+    return res.redirect("/host");
+  }
+  res.render("host/show.ejs", { listing });
+};
+module.exports.editListing = async (req, res) => {
+  let { id } = req.params;
+  const listing = await Listing.findById(id);
+  if (!listing) {
+    req.flash("error", "Listing you requested for does not exist!");
+    return res.redirect("/host");
+  }
+  let Originalimageurl = listing.image.url;
+  Originalimageurl = Originalimageurl.replace("/upload", "/upload/h_300,w_250");
+
+  res.render("host/edit.ejs", { listing, Originalimageurl });
+};
+module.exports.updateListing = async (req, res) => {
+  let { id } = req.params;
+  let listing = await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+
+  if (typeof req.file !== "undefined") {
+    let url = req.file.path;
+    let filename = req.file.filename;
+    listing.image = { url, filename };
+    await listing.save();
+  }
+  req.flash("success", "Listing Updated!");
+  res.redirect(`/host/${id}`);
+};
+module.exports.deleteListing = async (req, res) => {
+  let { id } = req.params;
+  const deletedListing = await Listing.findByIdAndDelete(id);
+  req.flash("success", "Listing Deleted!");
+  console.log(deletedListing);
   res.redirect("/host");
 };
